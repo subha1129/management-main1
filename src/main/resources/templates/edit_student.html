@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h3 class="text-primary mb-4">Edit Student</h3>
+
+            <form th:action="@{/ui/update/{id}(id=${student.id})}"
+                  th:object="${student}"
+                  method="post">
+
+                <!-- ID (hidden) -->
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" class="form-control" th:field="*{name}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Percentage</label>
+                    <input type="number" class="form-control" th:field="*{percentage}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Department</label>
+                    <input type="text" class="form-control" th:field="*{department}" required>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Update</button>
+                    <a th:href="@{/ui/}" class="btn btn-secondary">Cancel</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
